@@ -285,4 +285,103 @@
   </svg></div></section>
 </div></main>
 
+
+<button id="music-toggle" type="button" aria-label="Turn background music on" aria-pressed="false" title="Turn background music on">♫ <span>Music off</span></button>
+<style>
+#music-toggle{position:fixed;right:18px;bottom:18px;z-index:10001;border:1px solid #e8bfd0;border-radius:999px;padding:11px 16px;background:rgba(255,250,246,.94);color:#895f9e;font:800 13px 'Nunito',sans-serif;box-shadow:0 5px 20px #9b6b5c24;cursor:pointer;backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
+#music-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 24px #9b6b5c35}
+#music-toggle[aria-pressed="true"]{background:linear-gradient(110deg,#fff0e8,#f6eaff);border-color:#dca9c1}
+#music-toggle:focus-visible{outline:3px solid #a88bdb;outline-offset:3px}
+</style>
+<script>
+(() => {
+  const button = document.getElementById('music-toggle');
+  if (!button) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null, padNodes = [], timer = null, playing = false, startedOnce = false;
+  let noteIndex = 0;
+  const progression = [
+    [261.63, 329.63, 392.00, 493.88],
+    [220.00, 261.63, 329.63, 392.00],
+    [174.61, 220.00, 261.63, 349.23],
+    [196.00, 246.94, 293.66, 392.00]
+  ];
+  function setButton(on) {
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', on ? 'Turn background music off' : 'Turn background music on');
+    button.innerHTML = on ? '♫ <span>Music on</span>' : '♫ <span>Music off</span>';
+    button.title = on ? 'Turn background music off' : 'Turn background music on';
+  }
+  function bell(frequency, when, volume) {
+    const partials = [{ratio:1,gain:1},{ratio:2.01,gain:.22},{ratio:3.9,gain:.07}];
+    partials.forEach(partial => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(frequency * partial.ratio, when);
+      gain.gain.setValueAtTime(.0001, when);
+      gain.gain.exponentialRampToValueAtTime(volume * partial.gain, when + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, when + (partial.ratio === 1 ? 2.4 : 1.25));
+      osc.connect(gain); gain.connect(master);
+      osc.start(when); osc.stop(when + 2.5);
+    });
+  }
+  function playPhrase() {
+    if (!playing || !ctx) return;
+    const chord = progression[Math.floor(noteIndex / 4) % progression.length];
+    const melody = [chord[2] * 2, chord[1] * 2, chord[3] * 2, chord[2] * 2.0, chord[0] * 2, chord[2] * 2];
+    const now = ctx.currentTime + .08;
+    bell(melody[noteIndex % melody.length], now, .025);
+    if (noteIndex % 3 === 0) bell(chord[3] * 2, now + .22, .012);
+    noteIndex++;
+  }
+  async function startMusic() {
+    if (!AudioContextClass) { setButton(false); return; }
+    try {
+      if (!ctx) {
+        ctx = new AudioContextClass();
+        master = ctx.createGain();
+        master.gain.value = .0001;
+        master.connect(ctx.destination);
+        const chord = progression[0];
+        chord.slice(0,3).forEach((frequency, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = frequency / 2;
+          gain.gain.value = [0.10,0.065,0.045][i];
+          osc.connect(gain); gain.connect(master); osc.start();
+          padNodes.push(osc);
+        });
+      }
+      await ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(.52, ctx.currentTime, .8);
+      playing = true; startedOnce = true; setButton(true);
+      if (timer) clearInterval(timer);
+      playPhrase();
+      timer = setInterval(playPhrase, 1450);
+    } catch (e) { playing = false; setButton(false); }
+  }
+  function stopMusic() {
+    playing = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (ctx && master) {
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(.0001, ctx.currentTime, .18);
+    }
+    setButton(false);
+  }
+  button.addEventListener('click', () => {
+    if (playing) stopMusic(); else startMusic();
+  });
+  // Browsers block sound until a visitor interacts with the page.
+  const firstInteraction = () => {
+    if (!startedOnce && !playing) startMusic();
+    document.removeEventListener('pointerdown', firstInteraction);
+    document.removeEventListener('keydown', firstInteraction);
+  };
+  document.addEventListener('pointerdown', firstInteraction, {once:true});
+  document.addEventListener('keydown', firstInteraction, {once:true});
+  setButton(false);
+})();
+</script>
+
 </body></html>
