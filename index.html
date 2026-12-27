@@ -411,9 +411,24 @@
       attempt.then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
     } else if (audio.state === 'running') beginPlayback();
   } catch (error) {}
-  const firstTap = (event) => { if (button.contains(event.target)) return; startFromGesture(); };
-  document.addEventListener('pointerdown', firstTap, {once:true});
-  document.addEventListener('keydown', firstTap, {once:true});
+  // Try immediately, then keep retrying until a real user gesture unlocks audio.
+  // Browsers do not permit websites to force audible autoplay on every first visit.
+  const unlockOnInteraction = () => {
+    if (!playing) startFromGesture();
+  };
+  document.addEventListener('pointerdown', unlockOnInteraction, {capture:true});
+  document.addEventListener('keydown', unlockOnInteraction, {capture:true});
+  document.addEventListener('touchstart', unlockOnInteraction, {capture:true, passive:true});
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !playing && audio && audio.state !== 'running') {
+      audio.resume().then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
+    }
+  });
+  window.addEventListener('focus', () => {
+    if (!playing && audio && audio.state !== 'running') {
+      audio.resume().then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
+    }
+  });
   label(false);
 })();
 </script>
