@@ -351,7 +351,7 @@
     if (playing || !audio || audio.state !== 'running') return;
     playing = true; starting = false;
     master.gain.cancelScheduledValues(audio.currentTime);
-    master.gain.setTargetAtTime(0.72, audio.currentTime, 0.25);
+    master.gain.setTargetAtTime(4.32, audio.currentTime, 0.25);
     label(true);
     playPhrase();
     timer = window.setInterval(playPhrase, 4300);
@@ -364,7 +364,14 @@
         audio = new AudioEngine();
         master = audio.createGain();
         master.gain.value = 0.0001;
-        master.connect(audio.destination);
+        const limiter = audio.createDynamicsCompressor();
+        limiter.threshold.value = -8;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 8;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.18;
+        master.connect(limiter);
+        limiter.connect(audio.destination);
       }
       await audio.resume();
       starting = false;
@@ -391,7 +398,14 @@
     audio = new AudioEngine();
     master = audio.createGain();
     master.gain.value = 0.0001;
-    master.connect(audio.destination);
+    const limiter = audio.createDynamicsCompressor();
+        limiter.threshold.value = -8;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 8;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.18;
+        master.connect(limiter);
+        limiter.connect(audio.destination);
     const attempt = audio.resume();
     if (attempt && typeof attempt.then === 'function') {
       attempt.then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
