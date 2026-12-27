@@ -578,4 +578,33 @@
 }
 </style>
 
+
+<style>
+/* Refine the center star: restrained champagne-white color, soft feathered edges. */
+.opening-glimmer .glint{
+  background:radial-gradient(ellipse at 50% 46%,
+    rgba(255,255,255,.98) 0%,
+    rgba(255,253,241,.96) 24%,
+    rgba(255,239,199,.88) 43%,
+    rgba(250,224,205,.52) 61%,
+    rgba(245,220,232,.16) 76%,
+    transparent 88%) !important;
+  filter:blur(1.25px)
+    drop-shadow(0 0 7px rgba(255,255,255,.92))
+    drop-shadow(0 0 17px rgba(255,229,176,.52))
+    drop-shadow(0 0 30px rgba(247,224,224,.25)) !important;
+}
+.opening-glimmer .glint:before,.opening-glimmer .glint:after{
+  display:none !important;
+}
+@keyframes gentle-center-star{
+  0%{opacity:0;transform:scale(.1);filter:blur(3px)}
+  18%{opacity:.36;transform:scale(.5);filter:blur(2.4px)}
+  42%{opacity:.78;transform:scale(1.35);filter:blur(1.8px)}
+  68%{opacity:.96;transform:scale(2.3);filter:blur(1.35px)}
+  86%{opacity:.72;transform:scale(2.7);filter:blur(2.5px)}
+  100%{opacity:0;transform:scale(3.1);filter:blur(5px)}
+}
+</style>
+
 </body></html>
