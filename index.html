@@ -518,7 +518,7 @@
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 1050);
+        }, 3900);
       }, 650);
     });
   }
@@ -1264,5 +1264,39 @@ body{
   42%{opacity:.48;transform:scale(.78);filter:blur(21px)}
   68%{opacity:.34;transform:scale(1.18);filter:blur(24px)}
   100%{opacity:0;transform:scale(1.55);filter:blur(34px)}
+}
+</style>
+
+
+<style id="visible-final-star-sequence">
+/* Explicitly allow the keyframes to control opacity; do not lock the star at opacity:0. */
+.opening-glimmer.play-intro .magic-star{
+  opacity:0;
+  animation:visible-scattered-twinkle 2.85s cubic-bezier(.22,.61,.36,1) calc(var(--delay,0s)*.5) both!important;
+  scale:1!important;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.9))
+    drop-shadow(0 0 11px rgba(255,247,225,.65))
+    drop-shadow(0 0 20px rgba(255,255,255,.3))!important;
+}
+@keyframes visible-scattered-twinkle{
+  0%{opacity:0;transform:scale(.22)}
+  20%{opacity:.68;transform:scale(.72)}
+  48%{opacity:1;transform:scale(1.16)}
+  70%{opacity:.78;transform:scale(.94)}
+  100%{opacity:0;transform:scale(.68)}
+}
+.opening-glimmer .glint{
+  opacity:0;
+  animation:late-natural-burst 1.28s cubic-bezier(.16,.72,.18,1) 2.42s both!important;
+  z-index:5;
+}
+.opening-glimmer:after{
+  opacity:0;
+  animation:late-natural-light-bloom 1.3s cubic-bezier(.18,.7,.22,1) 2.38s both!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-glimmer.play-intro .magic-star,
+  .opening-glimmer .glint,
+  .opening-glimmer:after{animation-duration:1.2s!important;animation-delay:0s!important}
 }
 </style>
