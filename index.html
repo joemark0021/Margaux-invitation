@@ -14,7 +14,8 @@
 .details{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}.detail-card{background:linear-gradient(145deg,#fffdf8ed,#fff0f4e8 58%,#f1f7ffed);border:1px solid #f0cbd2;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 14px 32px #a77c9b18}.detail-card .symbol{font-size:28px;color:#e58b78}.detail-card .cake-symbol,.detail-card .baptism-symbol{width:66px;height:62px;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 5px #d7a7a544)}.cake-symbol svg{width:62px;height:58px;overflow:visible}.baptism-symbol svg{width:68px;height:62px;overflow:visible}.detail-card h2{font:600 27px 'Fredoka',sans-serif;color:#8057a8;margin:9px 0}.detail-card p{margin:6px 0;line-height:1.7;font-size:14px;font-weight:600}.detail-card strong{color:#d27483;font-weight:900}.map-link{display:inline-block;margin-top:13px;padding:10px 18px;border:1px solid #e9b5c2;border-radius:30px;text-decoration:none;color:#8656a5;background:linear-gradient(100deg,#fff0e7,#f7edff);font-size:12px;font-weight:900;letter-spacing:.04em;transition:.2s}.map-link:hover{background:linear-gradient(100deg,#ffe0e9,#e9e1ff);transform:translateY(-2px)}.closing{text-align:center;margin:46px auto 0;max-width:700px}.closing .script{font:600 34px 'Caveat',cursive;color:#df7892}.closing p{font-size:14px;font-weight:600;line-height:1.8;color:#796b87}.footer-flower{font-size:23px;color:#c89b67;margin-top:18px}
 
 /* Bright diamond-star reveal: fixed twinkles, no spinning or orbiting */
-.opening-glimmer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.99) 0%,rgba(255,250,240,.96) 30%,rgba(252,232,239,.9) 66%,rgba(233,232,255,.88) 100%);animation:intro-fade 5.2s ease-in-out forwards}
+.opening-glimmer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.99) 0%,rgba(255,250,240,.96) 30%,rgba(252,232,239,.9) 66%,rgba(233,232,255,.88) 100%);opacity:0;visibility:hidden}
+.opening-glimmer.play-intro{visibility:visible;animation:intro-fade 5.2s ease-in-out forwards}
 .opening-glimmer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 14% 22%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 78% 18%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 28% 78%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 88% 72%,#fff9 0 2px,transparent 4px);opacity:.8}
 .opening-glimmer:after{content:"";position:absolute;width:min(75vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,246,216,.92) 9%,rgba(255,214,231,.46) 24%,rgba(207,202,255,.22) 42%,transparent 70%);animation:star-bloom 2.4s cubic-bezier(.16,.8,.25,1) forwards}
 .starfield{position:absolute;inset:0;z-index:2}
@@ -174,15 +175,25 @@
 #welcome-gate:before,#welcome-gate:after{content:"✿  ❧  ✧  ❀  ✧  ❧  ✿";position:absolute;left:-8%;right:-8%;text-align:center;color:#d7a1a9;letter-spacing:clamp(8px,3vw,34px);font-size:clamp(18px,3vw,30px);opacity:.65;pointer-events:none}
 #welcome-gate:before{top:8%}#welcome-gate:after{bottom:8%;color:#d6b46d}
 #welcome-gate.is-opening{opacity:0;visibility:hidden;pointer-events:none}
-.welcome-card{position:relative;width:min(100%,560px);padding:clamp(30px,6vw,58px) clamp(22px,5vw,48px);text-align:center;border:1px solid #f0cfce;border-radius:34px;background:rgba(255,255,255,.78);box-shadow:0 24px 70px #9b6b5c25;backdrop-filter:blur(12px)}
+.welcome-card{position:relative;width:min(100%,560px);padding:clamp(28px,5vw,48px) 22px;text-align:center;border:1px solid #f0cfce;border-radius:34px;background:rgba(255,255,255,.78);box-shadow:0 24px 70px #9b6b5c25;backdrop-filter:blur(12px)}
 .welcome-kicker{font:900 11px 'Nunito',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d17a8d}
-.welcome-title{margin:14px 0 4px;font:600 clamp(38px,8vw,62px)/1.05 'Fredoka',sans-serif;background:linear-gradient(100deg,#e87591,#9a72c8 55%,#dca644);-webkit-background-clip:text;background-clip:text;color:transparent}
-.welcome-script{font:600 clamp(25px,5vw,34px) 'Caveat',cursive;color:#69a899}
-.welcome-copy{margin:22px auto 26px;max-width:390px;font:700 15px/1.7 'Nunito',sans-serif;color:#796b87}
-#enter-invitation{border:0;border-radius:999px;padding:15px 30px;background:linear-gradient(105deg,#e9859e,#b18bd6 58%,#e6b65e);color:#fff;font:900 15px 'Nunito',sans-serif;letter-spacing:.04em;box-shadow:0 9px 24px #bc86b555;cursor:pointer;transition:transform .2s,box-shadow .2s}
-#enter-invitation:hover{transform:translateY(-3px);box-shadow:0 13px 28px #bc86b577}
-#enter-invitation:focus-visible{outline:3px solid #8057a8;outline-offset:4px}
-.welcome-hint{display:block;margin-top:14px;color:#a28aa7;font:700 11px 'Nunito',sans-serif}
+.welcome-title{margin:14px 0 4px;font:600 clamp(36px,7vw,54px)/1.05 'Fredoka',sans-serif;background:linear-gradient(100deg,#e87591,#9a72c8 55%,#dca644);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-script{font:600 clamp(23px,5vw,31px) 'Caveat',cursive;color:#69a899;margin-bottom:25px}
+.welcome-copy{margin:12px auto 24px;max-width:390px;font:700 14px/1.7 'Nunito',sans-serif;color:#796b87}
+#enter-invitation{position:relative;display:block;width:min(270px,78vw);height:174px;margin:0 auto 4px;padding:0;border:0;background:transparent;cursor:pointer;perspective:800px;filter:drop-shadow(0 13px 13px #a66c8133);transition:transform .25s,filter .25s}
+#enter-invitation:hover{transform:translateY(-5px);filter:drop-shadow(0 18px 17px #a66c8144)}
+#enter-invitation:focus-visible{outline:3px solid #8057a8;outline-offset:8px;border-radius:12px}
+.envelope-letter{position:absolute;left:12%;right:12%;top:8%;height:76%;border-radius:7px 7px 3px 3px;background:linear-gradient(160deg,#fffdf8,#fff0e9);border:1px solid #f0d5ca;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#b8788e;transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:1}
+.envelope-letter strong{font:700 23px 'Caveat',cursive;color:#b8788e}.envelope-letter small{font:900 9px 'Nunito',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a58bb1}
+.envelope-base{position:absolute;inset:24% 0 0;border-radius:5px 5px 12px 12px;background:linear-gradient(145deg,#f8c8d0,#eaaabd 58%,#d9b5e9);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);z-index:3}
+.envelope-flap{position:absolute;inset:24% 0 auto;height:76%;background:linear-gradient(145deg,#fbe0dc,#e9b6cf);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .65s ease;z-index:4}
+.envelope-back{position:absolute;inset:24% 0 0;border-radius:5px 5px 12px 12px;background:linear-gradient(135deg,#f6d7d4,#d8b6e8);z-index:0}
+.envelope-seal{position:absolute;z-index:5;left:50%;top:56%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0c9,#e6b45e 65%,#c98a55);border:2px solid #fff1d3;color:#fff;font-size:22px;box-shadow:0 2px 8px #9c6b6044}
+#enter-invitation:hover .envelope-letter{transform:translateY(-20px)}
+#enter-invitation:hover .envelope-flap{transform:rotateX(18deg)}
+.envelope-prompt{display:block;margin-top:12px;font:900 13px 'Nunito',sans-serif;letter-spacing:.08em;color:#a777a9}
+@media(max-width:420px){.welcome-card{padding:26px 16px}.welcome-script{margin-bottom:18px}#enter-invitation{height:158px}}
+
 .welcome-spark{position:absolute;color:#fff;font-size:clamp(18px,3vw,30px);text-shadow:0 0 8px #fff,0 0 18px #e7b75e,0 0 28px #c89ce8;animation:welcome-twinkle 2.2s ease-in-out infinite}
 .welcome-spark.one{left:10%;top:20%}.welcome-spark.two{right:11%;top:27%;animation-delay:.7s}.welcome-spark.three{left:15%;bottom:22%;animation-delay:1.2s}.welcome-spark.four{right:14%;bottom:18%;animation-delay:.4s}
 @keyframes welcome-twinkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
@@ -195,8 +206,14 @@
     <h1 class="welcome-title" id="welcome-heading">Khirsten Margaux</h1>
     <div class="welcome-script">is inviting you into her special day</div>
     <p class="welcome-copy">A magical little celebration of faith, love, and first birthdays is waiting for you.</p>
-    <button id="enter-invitation" type="button">✧ &nbsp; Tap to open invitation &nbsp; ✧</button>
-    <span class="welcome-hint">Your music and magical stars will begin as you enter</span>
+    <button id="enter-invitation" type="button" aria-label="Open invitation">
+      <span class="envelope-back" aria-hidden="true"></span>
+      <span class="envelope-letter" aria-hidden="true"><strong>You're invited</strong><small>with love &amp; blessings</small></span>
+      <span class="envelope-base" aria-hidden="true"></span>
+      <span class="envelope-flap" aria-hidden="true"></span>
+      <span class="envelope-seal" aria-hidden="true">♥</span>
+    </button>
+    <span class="envelope-prompt">✧ &nbsp; TAP TO OPEN &nbsp; ✧</span>
   </div>
 </div>
 
@@ -431,8 +448,20 @@
   if (enterButton && welcomeGate) {
     enterButton.addEventListener('click', () => {
       startFromGesture(); // Call synchronously within the trusted tap to unlock audio.
-      welcomeGate.classList.add('is-opening');
-      window.setTimeout(() => welcomeGate.remove(), 900);
+      enterButton.disabled = true;
+      enterButton.setAttribute('aria-label', 'Opening invitation');
+      const envelope = enterButton.querySelector('.envelope-letter');
+      const flap = enterButton.querySelector('.envelope-flap');
+      if (envelope) envelope.style.transform = 'translateY(-48px)';
+      if (flap) flap.style.transform = 'rotateX(180deg)';
+      window.setTimeout(() => {
+        welcomeGate.classList.add('is-opening');
+        window.setTimeout(() => {
+          welcomeGate.remove();
+          const sparkleReveal = document.querySelector('.opening-glimmer');
+          if (sparkleReveal) sparkleReveal.classList.add('play-intro');
+        }, 750);
+      }, 420);
     });
   }
   label(false);
