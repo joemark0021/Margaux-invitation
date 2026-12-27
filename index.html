@@ -1300,3 +1300,39 @@ body{
   .opening-glimmer:after{animation-duration:1.2s!important;animation-delay:0s!important}
 }
 </style>
+
+
+<style id="mobile-transition-performance-fix">
+/* Mobile-only: reduce compositing and blur work while preserving the same sequence. */
+@media (max-width:700px) {
+  .opening-glimmer,
+  .opening-glimmer.play-intro {
+    overflow:hidden;
+    contain:paint;
+    backface-visibility:hidden;
+  }
+  /* Keep the scattered layout, but reduce the number of simultaneously animated layers. */
+  .opening-glimmer.play-intro .magic-star:nth-child(n+49) {
+    display:none !important;
+  }
+  .opening-glimmer.play-intro .magic-star {
+    filter:drop-shadow(0 0 3px rgba(255,255,255,.82))
+      drop-shadow(0 0 7px rgba(255,247,225,.38)) !important;
+    will-change:transform,opacity;
+  }
+  .opening-glimmer.play-intro {
+    animation:natural-scene-fade 3.6s cubic-bezier(.4,0,.2,1) forwards !important;
+  }
+  .opening-glimmer.play-intro .glint {
+    width:clamp(58px,16vw,76px);
+    height:clamp(58px,16vw,76px);
+    filter:drop-shadow(0 0 5px rgba(255,255,255,.9))
+      drop-shadow(0 0 13px rgba(255,239,205,.48)) !important;
+    will-change:transform,opacity;
+  }
+  .opening-glimmer.play-intro:after {
+    filter:blur(14px) !important;
+    will-change:transform,opacity;
+  }
+}
+</style>
