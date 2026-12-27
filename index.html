@@ -519,7 +519,7 @@
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 5150);
+        }, 1500);
       }, 1250);
     });
   }
@@ -608,3 +608,59 @@
 </style>
 
 </body></html>
+<style>
+/* Faster, softer 1.5-second magical reveal. */
+.page{
+  transition:opacity .55s ease,visibility .55s ease,transform .65s cubic-bezier(.2,.75,.2,1),filter .55s ease;
+}
+.opening-glimmer.play-intro{
+  animation:sequence-overlay 1.5s ease-out forwards !important;
+}
+.opening-glimmer.play-intro .magic-star{
+  animation:sprinkle-once 1.05s ease-out calc(var(--delay, 0s) * .12) both !important;
+  filter:blur(.25px) drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 0 7px rgba(245,224,193,.38)) !important;
+}
+.opening-glimmer .magic-star{
+  --star-color:rgba(255,246,226,.82) !important;
+}
+@keyframes sprinkle-once{
+  0%{opacity:0;transform:scale(.08)}
+  28%{opacity:.62;transform:scale(.92)}
+  58%{opacity:.42;transform:scale(.65)}
+  100%{opacity:0;transform:scale(.16)}
+}
+.opening-glimmer .glint{
+  animation:gentle-center-star 1.3s cubic-bezier(.16,.72,.18,1) .12s both !important;
+  background:radial-gradient(ellipse at 50% 46%,
+    rgba(255,255,255,1) 0%,
+    rgba(255,254,244,.99) 20%,
+    rgba(255,241,205,.92) 40%,
+    rgba(255,226,187,.62) 57%,
+    rgba(255,238,219,.2) 74%,
+    transparent 88%) !important;
+  filter:blur(.7px)
+    drop-shadow(0 0 9px rgba(255,255,255,1))
+    drop-shadow(0 0 22px rgba(255,231,180,.78))
+    drop-shadow(0 0 38px rgba(255,244,222,.5)) !important;
+  z-index:6;
+}
+@keyframes gentle-center-star{
+  0%{opacity:0;transform:scale(.08);filter:blur(3px)}
+  20%{opacity:.72;transform:scale(.62);filter:blur(2px)}
+  52%{opacity:1;transform:scale(1.75);filter:blur(1px)}
+  78%{opacity:1;transform:scale(2.55);filter:blur(1.2px)}
+  100%{opacity:0;transform:scale(3.15);filter:blur(4px)}
+}
+.opening-glimmer:after{
+  animation:soft-star-halo 1.15s cubic-bezier(.18,.72,.2,1) .25s both !important;
+}
+@keyframes soft-star-halo{
+  0%{opacity:0;transform:scale(.015);filter:blur(24px)}
+  48%{opacity:.52;transform:scale(.72);filter:blur(19px)}
+  100%{opacity:0;transform:scale(1.25);filter:blur(34px)}
+}
+@keyframes sequence-overlay{
+  0%,72%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden}
+}
+</style>
