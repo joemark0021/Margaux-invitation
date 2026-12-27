@@ -1551,3 +1551,52 @@ body{
   }
 }
 </style>
+
+
+<style id="continuous-center-star-final-fix">
+/* One uninterrupted center-star appearance: grow, hold, then fade with the overlay. */
+.opening-glimmer.play-intro .glint {
+  position:absolute !important;
+  left:50% !important;
+  top:48% !important;
+  z-index:20 !important;
+  display:block !important;
+  visibility:visible !important;
+  width:clamp(76px,10vw,112px) !important;
+  height:clamp(76px,10vw,112px) !important;
+  margin:0 !important;
+  opacity:0 !important;
+  transform:translate(-50%,-50%) scale(.08);
+  transform-origin:center !important;
+  animation:center-star-no-gap 2.78s cubic-bezier(.16,.72,.18,1) 1.22s both !important;
+  background:radial-gradient(ellipse at center,
+    #fff 0%,rgba(255,255,250,.99) 14%,rgba(255,248,225,.88) 31%,
+    rgba(255,238,205,.55) 49%,rgba(255,245,226,.18) 68%,transparent 83%) !important;
+  clip-path:polygon(50% 0%,60% 37%,100% 50%,60% 63%,50% 100%,40% 63%,0% 50%,40% 37%) !important;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.98))
+    drop-shadow(0 0 20px rgba(255,247,224,.86))
+    drop-shadow(0 0 38px rgba(255,239,205,.58)) !important;
+}
+.opening-glimmer.play-intro .glint:before,
+.opening-glimmer.play-intro .glint:after {
+  content:none !important;
+}
+@keyframes center-star-no-gap {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(.08); }
+  20% { opacity:.86; transform:translate(-50%,-50%) scale(.72); }
+  48% { opacity:1; transform:translate(-50%,-50%) scale(1.7); }
+  68% { opacity:1; transform:translate(-50%,-50%) scale(2.45); }
+  84% { opacity:.98; transform:translate(-50%,-50%) scale(2.7); }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(3.15); }
+}
+/* Keep the overlay present until the same final beat completes on every screen size. */
+.opening-glimmer.play-intro {
+  animation:reliable-star-scene 4.05s linear forwards !important;
+}
+@media (max-width:700px) {
+  .opening-glimmer.play-intro .glint {
+    width:clamp(76px,19vw,96px) !important;
+    height:clamp(76px,19vw,96px) !important;
+  }
+}
+</style>
