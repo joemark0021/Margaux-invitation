@@ -664,3 +664,77 @@
   100%{opacity:0;visibility:hidden}
 }
 </style>
+
+<style>
+/* A clearly visible twilight-to-garden bridge between the envelope and invitation. */
+.opening-glimmer.play-intro{
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,246,220,.30) 0%, rgba(255,220,226,.18) 22%, transparent 53%),
+    radial-gradient(ellipse at 18% 20%, rgba(132,117,177,.48), transparent 52%),
+    radial-gradient(ellipse at 82% 78%, rgba(113,143,177,.48), transparent 55%),
+    linear-gradient(135deg,#555477 0%,#77799c 35%,#9a8eaa 68%,#6e879b 100%) !important;
+  opacity:1;
+  visibility:visible;
+  animation:twilight-to-garden 1.5s ease-in-out forwards !important;
+}
+.opening-glimmer.play-intro:before{
+  opacity:.9;
+  background:
+    radial-gradient(circle at 9% 18%,rgba(255,255,255,.95) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 19% 72%,rgba(255,236,202,.95) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 31% 35%,rgba(255,255,255,.9) 0 1.4px,transparent 4px),
+    radial-gradient(circle at 43% 82%,rgba(255,231,214,.9) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 58% 16%,rgba(255,255,255,.95) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 71% 62%,rgba(255,238,213,.95) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 86% 29%,rgba(255,255,255,.95) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 94% 82%,rgba(255,232,211,.9) 0 1.5px,transparent 4px);
+}
+.opening-glimmer.play-intro .magic-star{
+  --star-color:rgba(255,239,211,.96) !important;
+  animation:sprinkle-once 1.12s ease-out calc(var(--delay, 0s) * .10) both !important;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.95))
+         drop-shadow(0 0 13px rgba(255,232,190,.85))
+         drop-shadow(0 0 22px rgba(255,226,216,.42)) !important;
+}
+.opening-glimmer .glint{
+  z-index:7 !important;
+  background:radial-gradient(ellipse at 50% 46%,
+    #fff 0%,rgba(255,255,247,.99) 18%,rgba(255,239,201,.96) 37%,
+    rgba(255,222,183,.72) 55%,rgba(255,231,215,.22) 73%,transparent 88%) !important;
+  filter:blur(.35px)
+    drop-shadow(0 0 10px rgba(255,255,255,1))
+    drop-shadow(0 0 24px rgba(255,231,178,.95))
+    drop-shadow(0 0 48px rgba(255,245,222,.65)) !important;
+  animation:gentle-center-star 1.3s cubic-bezier(.16,.72,.18,1) .08s both !important;
+}
+.opening-glimmer:after{
+  background:radial-gradient(circle,rgba(255,255,247,.88) 0%,rgba(255,236,202,.62) 24%,rgba(255,220,224,.34) 46%,rgba(214,215,246,.18) 66%,transparent 80%) !important;
+  animation:soft-star-halo 1.12s cubic-bezier(.18,.72,.2,1) .12s both !important;
+}
+@keyframes twilight-to-garden{
+  0%{opacity:1;filter:brightness(.82) saturate(.9)}
+  68%{opacity:1;filter:brightness(1.08) saturate(1.05)}
+  100%{opacity:0;visibility:hidden;filter:brightness(1.12) saturate(1.08)}
+}
+@keyframes sprinkle-once{
+  0%{opacity:0;transform:scale(.08)}
+  25%{opacity:.96;transform:scale(1.18)}
+  58%{opacity:.72;transform:scale(.78)}
+  100%{opacity:0;transform:scale(.16)}
+}
+@keyframes gentle-center-star{
+  0%{opacity:0;transform:scale(.08);filter:blur(2.5px)}
+  22%{opacity:.88;transform:scale(.72);filter:blur(1.2px)}
+  52%{opacity:1;transform:scale(1.9);filter:blur(.4px)}
+  80%{opacity:1;transform:scale(2.7);filter:blur(.8px)}
+  100%{opacity:0;transform:scale(3.25);filter:blur(4px)}
+}
+@keyframes soft-star-halo{
+  0%{opacity:0;transform:scale(.015);filter:blur(24px)}
+  48%{opacity:.58;transform:scale(.78);filter:blur(18px)}
+  100%{opacity:0;transform:scale(1.3);filter:blur(34px)}
+}
+.page{
+  transition:opacity .62s ease,visibility .62s ease,transform .72s cubic-bezier(.2,.75,.2,1),filter .62s ease !important;
+}
+</style>
