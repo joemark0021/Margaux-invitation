@@ -519,7 +519,7 @@
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 1500);
+        }, 900);
       }, 1250);
     });
   }
@@ -604,6 +604,85 @@
   68%{opacity:.96;transform:scale(2.3);filter:blur(1.35px)}
   86%{opacity:.72;transform:scale(2.7);filter:blur(2.5px)}
   100%{opacity:0;transform:scale(3.1);filter:blur(5px)}
+}
+</style>
+
+
+<style>
+/* Unified garden-pastel palette and a longer, gentle crossfade across all three scenes. */
+:root{
+  --scene-cream:#fff9ef;
+  --scene-blush:#fff0f3;
+  --scene-lilac:#f0edfb;
+  --scene-mint:#eaf5ef;
+}
+html,body{
+  background-color:var(--scene-cream);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,240,216,.96) 0%,transparent 34%),
+    radial-gradient(ellipse at 88% 24%,rgba(241,231,255,.94) 0%,transparent 36%),
+    radial-gradient(ellipse at 50% 90%,rgba(228,246,241,.92) 0%,transparent 40%),
+    linear-gradient(135deg,var(--scene-cream) 0%,var(--scene-blush) 48%,var(--scene-lilac) 100%);
+  background-attachment:fixed;
+}
+#welcome-gate{
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(255,246,220,.92) 0%,transparent 38%),
+    radial-gradient(ellipse at 86% 20%,rgba(239,231,255,.88) 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(224,244,237,.78) 0%,transparent 46%),
+    linear-gradient(135deg,var(--scene-cream) 0%,var(--scene-blush) 52%,var(--scene-lilac) 100%) !important;
+  transition:opacity 1.05s cubic-bezier(.22,.7,.2,1),visibility 1.05s ease !important;
+}
+.page{
+  background:transparent;
+  opacity:0;
+  visibility:hidden;
+  transform:translate3d(0,14px,0) scale(.992);
+  filter:blur(2px);
+  transition:
+    opacity 1.7s cubic-bezier(.22,.7,.2,1),
+    visibility 1.7s ease,
+    transform 1.9s cubic-bezier(.2,.72,.2,1),
+    filter 1.7s ease !important;
+}
+.page.invitation-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
+}
+.opening-glimmer.play-intro{
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(255,249,231,.42) 0%,rgba(255,231,236,.34) 30%,transparent 62%),
+    radial-gradient(ellipse at 16% 20%,rgba(174,161,208,.42),transparent 55%),
+    radial-gradient(ellipse at 84% 78%,rgba(164,193,207,.40),transparent 58%),
+    linear-gradient(135deg,#c9bfdc 0%,#d9c9dc 34%,#e9d5d8 68%,#c8d9d9 100%) !important;
+  animation:scene-crossfade 2.6s cubic-bezier(.4,0,.2,1) forwards !important;
+}
+.opening-glimmer.play-intro:before{
+  opacity:.68;
+}
+.opening-glimmer.play-intro .magic-star{
+  animation:sprinkle-once 1.7s ease-out calc(var(--delay, 0s) * .08) both !important;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.95))
+         drop-shadow(0 0 12px rgba(255,236,204,.7)) !important;
+}
+.opening-glimmer .glint{
+  animation:gentle-center-star 1.8s cubic-bezier(.2,.68,.2,1) .12s both !important;
+}
+.opening-glimmer:after{
+  animation:soft-star-halo 1.75s cubic-bezier(.2,.68,.2,1) .3s both !important;
+}
+@keyframes scene-crossfade{
+  0%{opacity:1;visibility:visible;filter:brightness(.98) saturate(.92)}
+  42%{opacity:.96;filter:brightness(1.01) saturate(.98)}
+  100%{opacity:0;visibility:hidden;filter:brightness(1.03) saturate(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome-gate,.page{transition-duration:.2s !important}
+  .opening-glimmer.play-intro{animation-duration:.4s !important}
 }
 </style>
 
