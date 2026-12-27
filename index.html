@@ -1221,3 +1221,48 @@ body{
   .opening-glimmer.play-intro .magic-star,.opening-glimmer .glint,.opening-glimmer:after{animation-duration:.5s!important}
 }
 </style>
+
+
+<style id="late-natural-star-burst">
+/* Save the large central star for the final beat, just before the invitation appears. */
+.opening-glimmer .glint{
+  opacity:0!important;
+  animation:late-natural-burst 1.28s cubic-bezier(.16,.72,.18,1) 2.42s both!important;
+  background:radial-gradient(ellipse at center,
+    rgba(255,255,255,1) 0%,
+    rgba(255,255,250,.98) 12%,
+    rgba(255,248,225,.86) 27%,
+    rgba(255,238,205,.48) 46%,
+    rgba(255,245,226,.16) 65%,
+    transparent 82%)!important;
+  filter:blur(.8px)
+    drop-shadow(0 0 8px rgba(255,255,255,.98))
+    drop-shadow(0 0 20px rgba(255,247,224,.82))
+    drop-shadow(0 0 38px rgba(255,239,205,.5))!important;
+  transform-origin:50% 50%;
+}
+@keyframes late-natural-burst{
+  0%{opacity:0;transform:scale(.08);filter:blur(3px) brightness(1)}
+  24%{opacity:.78;transform:scale(.62);filter:blur(1.5px) brightness(1.12)}
+  48%{opacity:1;transform:scale(1.65);filter:blur(.6px) brightness(1.24)}
+  66%{opacity:.96;transform:scale(2.55);filter:blur(1px) brightness(1.12)}
+  82%{opacity:.62;transform:scale(3.05);filter:blur(2px) brightness(1.04)}
+  100%{opacity:0;transform:scale(3.5);filter:blur(4px) brightness(1)}
+}
+.opening-glimmer:after{
+  opacity:0!important;
+  animation:late-natural-light-bloom 1.3s cubic-bezier(.18,.7,.22,1) 2.38s both!important;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.72) 0%,
+    rgba(255,248,226,.48) 22%,
+    rgba(255,239,213,.2) 48%,
+    transparent 74%)!important;
+  filter:blur(24px)!important;
+}
+@keyframes late-natural-light-bloom{
+  0%{opacity:0;transform:scale(.04);filter:blur(28px)}
+  42%{opacity:.48;transform:scale(.78);filter:blur(21px)}
+  68%{opacity:.34;transform:scale(1.18);filter:blur(24px)}
+  100%{opacity:0;transform:scale(1.55);filter:blur(34px)}
+}
+</style>
