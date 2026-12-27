@@ -512,15 +512,15 @@
       enterButton.setAttribute('aria-label', 'Opening invitation');
       enterButton.classList.add('is-opening');
       window.setTimeout(() => {
-        // Let the paper rise above the envelope before beginning the magical star reveal.
+        // Keep the paper lift brief, then begin the star reveal without a long mobile pause.
         welcomeGate.remove();
         const sparkleReveal = document.querySelector('.opening-glimmer');
         if (sparkleReveal) sparkleReveal.classList.add('play-intro');
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 900);
-      }, 1250);
+        }, 1120);
+      }, 820);
     });
   }
 })();
@@ -738,6 +738,79 @@ body{
 }
 </style>
 
+
+<style>
+/* One consistent garden background, bright white stars, quick mobile-friendly timing. */
+:root{--unified-scene:linear-gradient(135deg,#fff9ef 0%,#fff0f2 42%,#f0edf8 74%,#edf4ee 100%)}
+html,body{min-height:100%;background:#fff9ef !important}
+body,#welcome-gate,.opening-glimmer.play-intro{
+ background:
+  radial-gradient(ellipse at 14% 12%,rgba(255,238,211,.72) 0%,transparent 42%),
+  radial-gradient(ellipse at 86% 18%,rgba(230,222,247,.64) 0%,transparent 44%),
+  radial-gradient(ellipse at 52% 94%,rgba(218,239,228,.58) 0%,transparent 48%),
+  var(--unified-scene) !important;
+}
+body{background-attachment:scroll !important}
+#welcome-gate{transition:opacity .72s ease,visibility .72s ease !important}
+.opening-glimmer.play-intro{animation:unified-star-scene 1.9s ease-in-out forwards !important}
+.opening-glimmer.play-intro:before{
+ opacity:.82 !important;
+ background:
+  radial-gradient(circle at 9% 18%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 19% 72%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 31% 35%,#fff 0 1.4px,transparent 4px),
+  radial-gradient(circle at 43% 82%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 58% 16%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 71% 62%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 86% 29%,#fff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 94% 82%,#fff 0 1.5px,transparent 4px) !important;
+}
+.opening-glimmer.play-intro .magic-star{
+ --star-color:#fff !important;
+ background:radial-gradient(circle at 50% 50%,#fff 0 16%,#fff 42%,rgba(255,255,255,.96) 72%,transparent 100%) !important;
+ animation:white-star-sprinkle .95s ease-out calc(var(--delay,0s) * .06) both !important;
+ filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px rgba(255,255,255,.95)) drop-shadow(0 0 22px rgba(255,255,255,.72)) !important;
+}
+@keyframes white-star-sprinkle{
+ 0%{opacity:0;transform:scale(.08)}
+ 28%{opacity:1;transform:scale(1.18)}
+ 58%{opacity:.78;transform:scale(.78)}
+ 100%{opacity:0;transform:scale(.16)}
+}
+.opening-glimmer .glint{
+ z-index:8 !important;
+ background:radial-gradient(ellipse at 50% 46%,#fff 0%,rgba(255,255,255,.99) 26%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.35) 70%,transparent 88%) !important;
+ filter:blur(.35px) drop-shadow(0 0 10px #fff) drop-shadow(0 0 25px rgba(255,255,255,.98)) drop-shadow(0 0 48px rgba(255,255,255,.72)) !important;
+ animation:bright-center-star 1.55s cubic-bezier(.16,.72,.18,1) .28s both !important;
+}
+@keyframes bright-center-star{
+ 0%{opacity:0;transform:scale(.06);filter:blur(2px)}
+ 22%{opacity:.92;transform:scale(.7);filter:blur(1px)}
+ 58%{opacity:1;transform:scale(2.05);filter:blur(.4px)}
+ 82%{opacity:1;transform:scale(3.15);filter:blur(.8px)}
+ 100%{opacity:0;transform:scale(3.8);filter:blur(4px)}
+}
+.opening-glimmer:after{
+ background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.78) 26%,rgba(255,255,255,.34) 52%,transparent 76%) !important;
+ animation:white-star-halo 1.35s ease-out .42s both !important;
+}
+@keyframes white-star-halo{
+ 0%{opacity:0;transform:scale(.02);filter:blur(20px)}
+ 48%{opacity:.72;transform:scale(.82);filter:blur(17px)}
+ 100%{opacity:0;transform:scale(1.42);filter:blur(32px)}
+}
+@keyframes unified-star-scene{0%,66%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.page{transition:opacity .48s ease,visibility .48s ease,transform .55s cubic-bezier(.2,.75,.2,1),filter .48s ease !important}
+@media(max-width:700px){
+ #welcome-gate{transition-duration:.55s !important}
+ .page{transition:opacity .38s ease,visibility .38s ease,transform .44s ease,filter .38s ease !important}
+ .opening-glimmer.play-intro{animation-duration:1.75s !important}
+}
+@media(prefers-reduced-motion:reduce){
+ #welcome-gate,.page{transition-duration:.2s !important}
+ .opening-glimmer.play-intro{animation-duration:.5s !important}
+}
+</style>
 </body></html>
 <style>
 /* Faster, softer 1.5-second magical reveal. */
