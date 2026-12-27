@@ -140,10 +140,10 @@
 .magic-star:nth-child(119){--x:79%;--y:88%;--star-color:#f1b8d0;--duration:1.45s;--delay:0.55s;width:8px;height:8px}
 .magic-star:nth-child(120){--x:20%;--y:49%;--star-color:#f5c34f;--duration:1.58s;--delay:0.66s;width:15px;height:15px}
 @keyframes diamond-shine{0%,100%{opacity:0;transform:scale(.12);filter:brightness(1) drop-shadow(0 0 3px var(--star-color))}32%{opacity:1;transform:scale(1.45);filter:brightness(2.2) drop-shadow(0 0 9px #fff) drop-shadow(0 0 22px var(--star-color)) drop-shadow(0 0 38px var(--star-color))}52%{opacity:.75;transform:scale(.88);filter:brightness(1.6) drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px var(--star-color))}}
-.opening-glimmer .glint{position:absolute;z-index:1;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px #fff,0 0 30px 14px #f5cf78,0 0 60px 26px #f2a9cb,0 0 90px 36px #b9b4f3;animation:center-glint 2.5s ease-out forwards}
-.opening-glimmer .glint:before,.opening-glimmer .glint:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(transparent,#fff 42%,#fff 58%,transparent);transform:translate(-50%,-50%);border-radius:50%}
-.opening-glimmer .glint:before{width:4px;height:190px}
-.opening-glimmer .glint:after{width:190px;height:4px}
+.opening-glimmer .glint{position:absolute;z-index:3;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0 24%,#fff9e8 42%,#ffe7a8 66%,transparent 100%);box-shadow:0 0 14px 8px #fff,0 0 34px 18px #ffe58a,0 0 72px 34px #ffc0df,0 0 118px 54px #c9baff,0 0 170px 78px #a9ddff;animation:center-glint 2.5s ease-out forwards}
+.opening-glimmer .glint:before,.opening-glimmer .glint:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(transparent,#fff 18%,#fff 48%,#fff 55%,transparent);transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px #ffe18b)}
+.opening-glimmer .glint:before{width:8px;height:280px}
+.opening-glimmer .glint:after{width:280px;height:8px}
 @keyframes intro-fade{0%,65%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes star-bloom{0%{opacity:0;transform:scale(.08)}42%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
 @keyframes center-glint{0%{opacity:0;transform:scale(.1)}30%{opacity:1;transform:scale(1.45)}100%{opacity:0;transform:scale(2.7)}}
