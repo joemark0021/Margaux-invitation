@@ -518,7 +518,7 @@
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 3900);
+        }, 2950);
       }, 650);
     });
   }
@@ -915,6 +915,85 @@ body{background-attachment:scroll !important}
   .welcome-copy{margin:5px auto 8px}
   #enter-invitation{height:112px;width:190px}
   .envelope-prompt{margin-top:6px}
+}
+</style>
+
+
+<style id="synchronized-reveal-and-decorative-envelope">
+/* Reveal the invitation as the magical overlay starts its final fade, on desktop and mobile. */
+.opening-glimmer.play-intro{
+  animation:natural-scene-fade 3.8s cubic-bezier(.4,0,.2,1) forwards!important;
+}
+@media(max-width:700px){
+  .opening-glimmer.play-intro{
+    animation:natural-scene-fade 3.6s cubic-bezier(.4,0,.2,1) forwards!important;
+  }
+}
+/* A little garden-stationery detailing: delicate botanical corners and a refined wax seal. */
+#enter-invitation{
+  overflow:visible;
+  filter:drop-shadow(0 12px 12px rgba(143,91,104,.22));
+}
+#enter-invitation:before,
+#enter-invitation:after{
+  position:absolute;
+  z-index:7;
+  pointer-events:none;
+  color:#bd9a67;
+  font:22px/1 'Caveat',cursive;
+  text-shadow:0 1px 5px rgba(255,255,255,.9),0 0 9px rgba(226,190,130,.45);
+}
+#enter-invitation:before{content:"❧";left:-13px;top:35%;transform:rotate(-28deg)}
+#enter-invitation:after{content:"❧";right:-13px;top:35%;transform:scaleX(-1) rotate(-28deg)}
+.envelope-back{
+  border:1px solid #dfbda9!important;
+  background:linear-gradient(140deg,#fff0df 0%,#f6d8dc 48%,#e8c9e5 100%)!important;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.62),inset 0 0 0 4px rgba(205,164,130,.26),0 5px 12px rgba(155,103,112,.1)!important;
+}
+.envelope-base{
+  background:linear-gradient(145deg,#f9e1d9 0%,#efc1cf 54%,#dfc4e8 100%)!important;
+  border:1px solid rgba(255,248,235,.95);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.32);
+}
+.envelope-flap{
+  background:linear-gradient(145deg,#fff1df 0%,#f7d8d9 56%,#e8c9e5 100%)!important;
+  border:1px solid rgba(255,249,237,.9);
+  filter:drop-shadow(0 2px 3px rgba(143,91,104,.12))!important;
+}
+.envelope-letter{
+  border:1px solid #e6cba9!important;
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(216,184,137,.55),0 3px 10px rgba(130,91,91,.08)!important;
+}
+.envelope-letter:before{
+  content:"✦  ✿  ✦"!important;
+  display:block!important;
+  color:#c5a06a!important;
+  font:14px 'Nunito',sans-serif!important;
+  letter-spacing:.22em;
+  text-shadow:0 1px 5px #fff!important;
+}
+.envelope-letter:after{
+  content:"WITH LOVE"!important;
+  display:block!important;
+  color:#b58a9b!important;
+  font:800 7px 'Nunito',sans-serif!important;
+  letter-spacing:.2em;
+}
+.envelope-seal{
+  width:42px!important;height:42px!important;
+  background:radial-gradient(circle at 34% 26%,#fff8df 0%,#e9c77f 36%,#c89555 78%,#ad754c 100%)!important;
+  border:3px double #fff4d9!important;
+  box-shadow:0 0 0 3px rgba(203,163,105,.38),0 3px 8px rgba(114,77,55,.22)!important;
+  color:#fffaf0!important;
+  text-shadow:0 1px 3px rgba(133,86,49,.35);
+}
+.envelope-prompt{
+  letter-spacing:.2em;
+  color:#a77788!important;
+}
+@media(max-width:700px){
+  #enter-invitation:before,#enter-invitation:after{font-size:18px}
+  .envelope-letter:before{font-size:12px!important}
 }
 </style>
 
