@@ -211,6 +211,33 @@
 #enter-invitation.is-opening .envelope-seal{opacity:0;transition:opacity .18s ease}
 #enter-invitation .envelope-seal{transition:opacity .18s ease}
 
+
+/* Storybook-style enchanted stationery and jewel-like envelope */
+.welcome-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,246,239,.91) 48%,rgba(246,239,255,.92));border:1px solid #f5d8a5;box-shadow:0 24px 70px #9b6b5c25,0 0 0 5px #fff9e8,0 0 0 7px #e8c98f88,0 0 38px #f0c2e866}
+.welcome-card:before,.welcome-card:after{content:"✧  ❀  ✧";position:absolute;color:#d6ad61;font-size:24px;letter-spacing:10px;text-shadow:0 0 10px #fff,0 0 18px #eac36d;pointer-events:none}
+.welcome-card:before{top:12px;left:18px}.welcome-card:after{bottom:12px;right:18px}
+#enter-invitation{filter:drop-shadow(0 12px 12px #9b6b5c44) drop-shadow(0 0 16px #f4d58a77)}
+.envelope-back{inset:22% 0 0;border:2px solid #fff1cb;border-radius:9px 9px 15px 15px;background:linear-gradient(135deg,#fff0d6 0%,#e9b6d0 34%,#b99bdf 68%,#f4c98c 100%);box-shadow:inset 0 0 0 3px #d7ad6b, inset 0 0 22px #fff8e6}
+.envelope-letter{left:10%;right:10%;top:4%;height:82%;border-radius:9px 9px 4px 4px;background:linear-gradient(145deg,#fffefa,#fff6e5 48%,#fce8f0);border:1px solid #e9c98a;box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 5px #e8cf9c,0 0 20px #fff7d9;color:#9b6d8e}
+.envelope-letter:before{content:"✦  ❀  ✦";font:18px 'Caveat',cursive;color:#d3a64f;text-shadow:0 0 8px #f8e5ad}
+.envelope-letter:after{content:"❧  ✧  ❧";font:19px 'Caveat',cursive;color:#b68bd1}
+.envelope-letter strong{font-size:28px;color:#bd718f;text-shadow:0 1px #fff,0 0 12px #f7d4df}
+.envelope-letter small{color:#a37a9e}
+.envelope-base{inset:22% 0 0;border:2px solid #fff0c8;background:linear-gradient(135deg,#f8d4d9 0%,#efb1c8 42%,#c7a9e6 78%,#f4d49c 100%);filter:drop-shadow(0 0 10px #f4d58a)}
+.envelope-flap{inset:22% 0 auto;height:78%;background:linear-gradient(145deg,#fff0d9 0%,#f7cbd5 38%,#d9b8ed 72%,#f5d49a 100%);border:1px solid #fff0c8;filter:drop-shadow(0 3px 5px #9b6b5c33)}
+.envelope-seal{width:48px;height:48px;background:radial-gradient(circle at 32% 25%,#fff8d8 0%,#f5d27c 28%,#d89b45 66%,#a96d43 100%);border:3px double #fff2c7;box-shadow:0 0 0 3px #d5ad6d88,0 0 18px #ffe8a0,0 3px 9px #80504066;text-shadow:0 1px 4px #b47c46}
+.envelope-prompt{color:#a16d9f;text-shadow:0 0 12px #fff,0 0 16px #edc36e;animation:prompt-glow 1.8s ease-in-out infinite}
+@keyframes prompt-glow{0%,100%{opacity:.75;filter:brightness(1)}50%{opacity:1;filter:brightness(1.5)}}
+/* The central diamond blooms outward until its luminous pastel halo fills the viewport. */
+.opening-glimmer.play-intro{animation:intro-fade 5.6s ease-in-out forwards}
+.opening-glimmer.play-intro .magic-star{animation-duration:5.6s}
+.opening-glimmer:after{width:200vmax;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,250,225,.99) 18%,rgba(255,220,239,.97) 39%,rgba(221,207,255,.94) 57%,rgba(186,220,255,.78) 69%,rgba(255,255,255,0) 78%);filter:blur(16px);animation:star-bloom 5.6s cubic-bezier(.16,.72,.18,1) forwards}
+.opening-glimmer .glint{animation:center-glint 5.2s cubic-bezier(.16,.72,.18,1) forwards}
+.opening-glimmer .glint:before,.opening-glimmer .glint:after{box-shadow:0 0 18px #fff,0 0 32px #ffe18b}
+@keyframes intro-fade{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes star-bloom{0%{opacity:0;transform:scale(.012);filter:blur(32px)}18%{opacity:1;transform:scale(.38);filter:blur(24px)}48%{opacity:1;transform:scale(1.12);filter:blur(18px)}72%{opacity:1;transform:scale(1.55);filter:blur(24px)}88%{opacity:.96;transform:scale(1.68);filter:blur(30px)}100%{opacity:0;transform:scale(1.78);filter:blur(42px)}}
+@keyframes center-glint{0%{opacity:0;transform:scale(.12)}12%{opacity:1;transform:scale(1.5)}30%{opacity:1;transform:scale(3.4)}58%{opacity:1;transform:scale(6.2)}82%{opacity:.9;transform:scale(8.5)}100%{opacity:0;transform:scale(10)}}
+
 .envelope-prompt{display:block;margin-top:12px;font:900 13px 'Nunito',sans-serif;letter-spacing:.08em;color:#a777a9}
 @media(max-width:420px){.welcome-card{padding:26px 16px}.welcome-script{margin-bottom:18px}#enter-invitation{height:158px}}
 
@@ -453,7 +480,7 @@
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 3200);
+        }, 5400);
       }, 1250);
     });
   }
