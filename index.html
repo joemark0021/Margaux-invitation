@@ -192,6 +192,12 @@
 .envelope-seal{position:absolute;z-index:5;left:50%;top:56%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0c9,#e6b45e 65%,#c98a55);border:2px solid #fff1d3;color:#fff;font-size:22px;box-shadow:0 2px 8px #9c6b6044}
 #enter-invitation:hover .envelope-letter{transform:translateY(-20px)}
 #enter-invitation:hover .envelope-flap{transform:rotateX(18deg)}
+/* On tap, the paper rises out and overlaps the envelope before the magical reveal. */
+#enter-invitation.is-opening .envelope-letter{z-index:6;transform:translateY(-96px) scale(1.04);box-shadow:0 10px 25px #8b607033}
+#enter-invitation.is-opening .envelope-flap{transform:rotateX(180deg);transition-delay:.22s}
+#enter-invitation.is-opening .envelope-seal{opacity:0;transition:opacity .18s ease}
+#enter-invitation .envelope-seal{transition:opacity .18s ease}
+
 .envelope-prompt{display:block;margin-top:12px;font:900 13px 'Nunito',sans-serif;letter-spacing:.08em;color:#a777a9}
 @media(max-width:420px){.welcome-card{padding:26px 16px}.welcome-script{margin-bottom:18px}#enter-invitation{height:158px}}
 
@@ -451,21 +457,17 @@
       startFromGesture(); // Call synchronously within the trusted tap to unlock audio.
       enterButton.disabled = true;
       enterButton.setAttribute('aria-label', 'Opening invitation');
-      const envelope = enterButton.querySelector('.envelope-letter');
-      const flap = enterButton.querySelector('.envelope-flap');
-      if (envelope) envelope.style.transform = 'translateY(-48px)';
-      if (flap) flap.style.transform = 'rotateX(180deg)';
+      enterButton.classList.add('is-opening');
       window.setTimeout(() => {
-        // Remove the envelope first, then run the full-screen star reveal over a hidden invitation.
+        // Let the paper rise above the envelope before beginning the magical star reveal.
         welcomeGate.remove();
         const sparkleReveal = document.querySelector('.opening-glimmer');
         if (sparkleReveal) sparkleReveal.classList.add('play-intro');
-        // Reveal the invitation near the end of the 5.2-second star animation.
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
         }, 2200);
-      }, 650);
+      }, 1250);
     });
   }
   label(false);
