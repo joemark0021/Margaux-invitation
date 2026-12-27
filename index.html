@@ -1225,8 +1225,8 @@ body{
 
 <style id="late-natural-star-burst">
 /* Save the large central star for the final beat, just before the invitation appears. */
-.opening-glimmer .glint{
-  opacity:0!important;
+.opening-glimmer.play-intro .glint{
+  opacity:0;
   animation:late-natural-burst 1.28s cubic-bezier(.16,.72,.18,1) 2.42s both!important;
   background:radial-gradient(ellipse at center,
     rgba(255,255,255,1) 0%,
@@ -1249,8 +1249,8 @@ body{
   82%{opacity:.62;transform:scale(3.05);filter:blur(2px) brightness(1.04)}
   100%{opacity:0;transform:scale(3.5);filter:blur(4px) brightness(1)}
 }
-.opening-glimmer:after{
-  opacity:0!important;
+.opening-glimmer.play-intro:after{
+  opacity:0;
   animation:late-natural-light-bloom 1.3s cubic-bezier(.18,.7,.22,1) 2.38s both!important;
   background:radial-gradient(circle,
     rgba(255,255,255,.72) 0%,
