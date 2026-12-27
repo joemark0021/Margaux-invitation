@@ -382,7 +382,7 @@
     }
   });
   // Start on the visitor's first tap/click, as browsers prohibit autoplay with sound.
-  const firstTap = () => { if (!playing) start(); };
+  const firstTap = (event) => { if (button.contains(event.target)) return; if (!playing) start(); };
   document.addEventListener('pointerdown', firstTap, {once:true});
   document.addEventListener('keydown', firstTap, {once:true});
   label(false);
