@@ -411,6 +411,15 @@
       attempt.then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
     } else if (audio.state === 'running') beginPlayback();
   } catch (error) {}
+  // Schedule a second autoplay attempt 0.1 ms after initialization.
+  // Browsers may clamp this delay and may still require a user gesture for sound.
+  window.setTimeout(() => {
+    if (!playing && audio) {
+      audio.resume().then(() => {
+        if (audio.state === 'running') beginPlayback();
+      }).catch(() => {});
+    }
+  }, 0.1);
   // Try immediately, then keep retrying until a real user gesture unlocks audio.
   // Browsers do not permit websites to force audible autoplay on every first visit.
   const unlockOnInteraction = () => {
