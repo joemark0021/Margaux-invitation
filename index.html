@@ -14,8 +14,9 @@
 .details{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}.detail-card{background:linear-gradient(145deg,#fffdf8ed,#fff0f4e8 58%,#f1f7ffed);border:1px solid #f0cbd2;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 14px 32px #a77c9b18}.detail-card .symbol{font-size:28px;color:#e58b78}.detail-card .cake-symbol,.detail-card .baptism-symbol{width:66px;height:62px;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 5px #d7a7a544)}.cake-symbol svg{width:62px;height:58px;overflow:visible}.baptism-symbol svg{width:68px;height:62px;overflow:visible}.detail-card h2{font:600 27px 'Fredoka',sans-serif;color:#8057a8;margin:9px 0}.detail-card p{margin:6px 0;line-height:1.7;font-size:14px;font-weight:600}.detail-card strong{color:#d27483;font-weight:900}.map-link{display:inline-block;margin-top:13px;padding:10px 18px;border:1px solid #e9b5c2;border-radius:30px;text-decoration:none;color:#8656a5;background:linear-gradient(100deg,#fff0e7,#f7edff);font-size:12px;font-weight:900;letter-spacing:.04em;transition:.2s}.map-link:hover{background:linear-gradient(100deg,#ffe0e9,#e9e1ff);transform:translateY(-2px)}.closing{text-align:center;margin:46px auto 0;max-width:700px}.closing .script{font:600 34px 'Caveat',cursive;color:#df7892}.closing p{font-size:14px;font-weight:600;line-height:1.8;color:#796b87}.footer-flower{font-size:23px;color:#c89b67;margin-top:18px}
 
 /* Bright diamond-star reveal: fixed twinkles, no spinning or orbiting */
-.opening-glimmer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.99) 0%,rgba(255,250,240,.96) 30%,rgba(252,232,239,.9) 66%,rgba(233,232,255,.88) 100%);opacity:0;visibility:hidden}
-.opening-glimmer.play-intro{visibility:visible;animation:intro-fade 5.2s ease-in-out forwards}
+.page{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s ease}.page.invitation-visible{opacity:1;visibility:visible}
+.opening-glimmer{position:fixed;inset:0;z-index:10002;pointer-events:none;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.99) 0%,rgba(255,250,240,.96) 30%,rgba(252,232,239,.9) 66%,rgba(233,232,255,.88) 100%);opacity:0;visibility:hidden}
+.opening-glimmer.play-intro{visibility:visible;opacity:1;animation:intro-fade 5.2s ease-in-out forwards}
 .opening-glimmer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 14% 22%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 78% 18%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 28% 78%,#fff9 0 2px,transparent 4px),radial-gradient(circle at 88% 72%,#fff9 0 2px,transparent 4px);opacity:.8}
 .opening-glimmer:after{content:"";position:absolute;width:min(75vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,246,216,.92) 9%,rgba(255,214,231,.46) 24%,rgba(207,202,255,.22) 42%,transparent 70%);animation:star-bloom 2.4s cubic-bezier(.16,.8,.25,1) forwards}
 .starfield{position:absolute;inset:0;z-index:2}
@@ -455,13 +456,16 @@
       if (envelope) envelope.style.transform = 'translateY(-48px)';
       if (flap) flap.style.transform = 'rotateX(180deg)';
       window.setTimeout(() => {
-        welcomeGate.classList.add('is-opening');
+        // Remove the envelope first, then run the full-screen star reveal over a hidden invitation.
+        welcomeGate.remove();
+        const sparkleReveal = document.querySelector('.opening-glimmer');
+        if (sparkleReveal) sparkleReveal.classList.add('play-intro');
+        // Reveal the invitation near the end of the 5.2-second star animation.
         window.setTimeout(() => {
-          welcomeGate.remove();
-          const sparkleReveal = document.querySelector('.opening-glimmer');
-          if (sparkleReveal) sparkleReveal.classList.add('play-intro');
-        }, 750);
-      }, 420);
+          const page = document.querySelector('.page');
+          if (page) page.classList.add('invitation-visible');
+        }, 4400);
+      }, 650);
     });
   }
   label(false);
