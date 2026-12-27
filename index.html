@@ -300,56 +300,61 @@
     if (button) button.querySelector('span').textContent = 'Audio unavailable';
     return;
   }
-  let audio, master, playing = false, starting = false, timer = null, bar = 0;
-  // Original fairy-tale waltz: dreamy major chords, harp-like arpeggios and celesta sparkle.
-  const bars = [
-    { bass:130.81, chord:[261.63,329.63,392.00], harp:[523.25,659.25,783.99,659.25,523.25,659.25,783.99,1046.50], tune:[783.99,880.00,1046.50,987.77,880.00,783.99,659.25,783.99,880.00,1046.50,1174.66,1046.50] },
-    { bass:174.61, chord:[349.23,440.00,523.25], harp:[523.25,698.46,880.00,698.46,523.25,698.46,880.00,1046.50], tune:[880.00,987.77,1046.50,1174.66,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1046.50] },
-    { bass:110.00, chord:[220.00,261.63,329.63], harp:[440.00,523.25,659.25,523.25,440.00,523.25,659.25,880.00], tune:[783.99,880.00,987.77,880.00,783.99,698.46,659.25,698.46,783.99,880.00,987.77,1046.50] },
-    { bass:196.00, chord:[392.00,493.88,587.33], harp:[493.88,587.33,783.99,587.33,493.88,587.33,783.99,987.77], tune:[987.77,880.00,783.99,880.00,987.77,1046.50,1174.66,1046.50,987.77,880.00,783.99,1046.50] }
+  let audio, master, playing = false, starting = false, timer = null, phrase = 0;
+  // Original cheerful, calming children's-show style: music-box, soft piano and gentle plucked strings.
+  const phrases = [
+    { bass:130.81, chords:[261.63,329.63,392.00], melody:[523.25,659.25,783.99,659.25,587.33,659.25,783.99,880.00,783.99,659.25,587.33,523.25], answer:[783.99,880.00,987.77,880.00,783.99,659.25,587.33,659.25] },
+    { bass:110.00, chords:[220.00,261.63,329.63], melody:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880.00,783.99], answer:[659.25,783.99,880.00,987.77,880.00,783.99,659.25,587.33] },
+    { bass:174.61, chords:[349.23,440.00,523.25], melody:[587.33,659.25,783.99,880.00,783.99,659.25,587.33,659.25,783.99,880.00,987.77,1046.50], answer:[987.77,880.00,783.99,880.00,987.77,880.00,783.99,659.25] },
+    { bass:196.00, chords:[392.00,493.88,587.33], melody:[783.99,659.25,587.33,523.25,587.33,659.25,783.99,880.00,987.77,880.00,783.99,659.25], answer:[783.99,880.00,987.77,1046.50,987.77,880.00,783.99,659.25] }
   ];
+  const beat = 0.34;
   function label(on) {
     button.setAttribute('aria-pressed', String(on));
     button.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
     button.title = on ? 'Pause background music' : 'Play background music';
     button.querySelector('span').textContent = on ? 'Music on' : 'Play music';
   }
-  function note(freq, at, volume, duration, type='sine', decay=0.5) {
+  function tone(freq, at, volume, duration, type='sine', attack=0.025) {
     const osc = audio.createOscillator(), env = audio.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, at);
     env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(volume, at + 0.018);
+    env.gain.exponentialRampToValueAtTime(volume, at + attack);
     env.gain.exponentialRampToValueAtTime(0.0001, at + duration);
     osc.connect(env); env.connect(master);
-    osc.start(at); osc.stop(at + duration + 0.03);
+    osc.start(at); osc.stop(at + duration + 0.04);
   }
-  function playBar() {
+  function playPhrase() {
     if (!playing || !audio || audio.state !== 'running') return;
-    const b = bars[bar % bars.length], now = audio.currentTime + 0.04;
-    // A lilting 3/4 waltz pulse and soft sustained fairy-dust harmony.
-    b.chord.forEach((f,i) => note(f, now, [0.018,0.014,0.012][i], 2.65));
-    note(b.bass, now, 0.075, 0.55, 'triangle');
-    note(b.bass*1.5, now+0.72, 0.025, 0.32, 'triangle');
-    note(b.bass*2, now+1.42, 0.035, 0.34, 'triangle');
-    // Plucked, harp-like arpeggio.
-    b.harp.forEach((f,i) => note(f, now + i*0.205, 0.045, 0.55, 'triangle'));
-    // Floating celesta melody.
-    b.tune.forEach((f,i) => {
-      const t = now + i*0.135;
-      note(f, t, i%3===0 ? 0.075 : 0.052, 0.72);
-      if (i===2 || i===8) note(f*2, t+0.025, 0.014, 0.85);
+    const p = phrases[phrase % phrases.length], now = audio.currentTime + 0.05;
+    // Warm, rounded piano-like harmony and a soft, bouncing bass.
+    p.chords.forEach((f,i) => tone(f, now, 0.012, 3.1, 'sine', 0.12));
+    tone(p.bass, now, 0.045, 0.75, 'triangle', 0.06);
+    tone(p.bass*2, now + beat*2, 0.018, 0.55, 'sine', 0.05);
+    tone(p.bass*1.5, now + beat*4, 0.025, 0.6, 'triangle', 0.06);
+    // Gentle music-box melody, with soft plucked accompaniment.
+    p.melody.forEach((f,i) => {
+      const t = now + i*beat*0.5;
+      tone(f, t, i%4===0 ? 0.047 : 0.032, 0.52, 'sine', 0.012);
+      if (i%2===0) tone(f/2, t, 0.012, 0.42, 'triangle', 0.025);
     });
-    // Tiny twinkling finish.
-    note(1567.98, now+2.35, 0.026, 0.95);
-    bar++;
+    p.answer.forEach((f,i) => {
+      const t = now + 2.15 + i*beat*0.5;
+      tone(f, t, 0.027, 0.56, 'triangle', 0.018);
+    });
+    // A few delicate bell-like sparkles at the end of each phrase.
+    [1046.50,1318.51,1567.98].forEach((f,i) => tone(f, now+3.0+i*0.22, 0.012, 0.8, 'sine', 0.015));
+    phrase++;
   }
   function beginPlayback() {
     if (playing || !audio || audio.state !== 'running') return;
     playing = true; starting = false;
+    master.gain.cancelScheduledValues(audio.currentTime);
+    master.gain.setTargetAtTime(0.48, audio.currentTime, 0.25);
     label(true);
-    playBar();
-    timer = window.setInterval(playBar, 2700);
+    playPhrase();
+    timer = window.setInterval(playPhrase, 4300);
   }
   async function startFromGesture() {
     if (playing || starting) return;
@@ -358,7 +363,7 @@
       if (!audio) {
         audio = new AudioEngine();
         master = audio.createGain();
-        master.gain.value = 0.62;
+        master.gain.value = 0.0001;
         master.connect(audio.destination);
       }
       await audio.resume();
@@ -380,24 +385,18 @@
     }
     label(false);
   }
-  button.addEventListener('click', () => {
-    if (playing) stop();
-    else startFromGesture();
-  });
-  // Try audible autoplay on page load. Browsers may block it until the first visitor gesture.
+  button.addEventListener('click', () => playing ? stop() : startFromGesture());
+  // Attempt autoplay; browser sound policies may require a visitor tap first.
   try {
     audio = new AudioEngine();
     master = audio.createGain();
-    master.gain.value = 0.62;
+    master.gain.value = 0.0001;
     master.connect(audio.destination);
     const attempt = audio.resume();
     if (attempt && typeof attempt.then === 'function') {
-      attempt.then(() => {
-        if (audio.state === 'running') beginPlayback();
-      }).catch(() => {});
+      attempt.then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
     } else if (audio.state === 'running') beginPlayback();
   } catch (error) {}
-  // Reliable fallback: start immediately on the visitor's first tap/click or key press.
   const firstTap = (event) => { if (button.contains(event.target)) return; startFromGesture(); };
   document.addEventListener('pointerdown', firstTap, {once:true});
   document.addEventListener('keydown', firstTap, {once:true});
