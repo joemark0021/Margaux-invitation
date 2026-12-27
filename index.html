@@ -168,6 +168,38 @@
 </style>
 </head>
 <body>
+
+<style>
+#welcome-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 18%,#fff6dc 0,transparent 38%),radial-gradient(ellipse at 82% 78%,#eee5ff 0,transparent 42%),linear-gradient(145deg,#fff8ed,#ffeaf1 55%,#f1efff);overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
+#welcome-gate:before,#welcome-gate:after{content:"✿  ❧  ✧  ❀  ✧  ❧  ✿";position:absolute;left:-8%;right:-8%;text-align:center;color:#d7a1a9;letter-spacing:clamp(8px,3vw,34px);font-size:clamp(18px,3vw,30px);opacity:.65;pointer-events:none}
+#welcome-gate:before{top:8%}#welcome-gate:after{bottom:8%;color:#d6b46d}
+#welcome-gate.is-opening{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-card{position:relative;width:min(100%,560px);padding:clamp(30px,6vw,58px) clamp(22px,5vw,48px);text-align:center;border:1px solid #f0cfce;border-radius:34px;background:rgba(255,255,255,.78);box-shadow:0 24px 70px #9b6b5c25;backdrop-filter:blur(12px)}
+.welcome-kicker{font:900 11px 'Nunito',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d17a8d}
+.welcome-title{margin:14px 0 4px;font:600 clamp(38px,8vw,62px)/1.05 'Fredoka',sans-serif;background:linear-gradient(100deg,#e87591,#9a72c8 55%,#dca644);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-script{font:600 clamp(25px,5vw,34px) 'Caveat',cursive;color:#69a899}
+.welcome-copy{margin:22px auto 26px;max-width:390px;font:700 15px/1.7 'Nunito',sans-serif;color:#796b87}
+#enter-invitation{border:0;border-radius:999px;padding:15px 30px;background:linear-gradient(105deg,#e9859e,#b18bd6 58%,#e6b65e);color:#fff;font:900 15px 'Nunito',sans-serif;letter-spacing:.04em;box-shadow:0 9px 24px #bc86b555;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#enter-invitation:hover{transform:translateY(-3px);box-shadow:0 13px 28px #bc86b577}
+#enter-invitation:focus-visible{outline:3px solid #8057a8;outline-offset:4px}
+.welcome-hint{display:block;margin-top:14px;color:#a28aa7;font:700 11px 'Nunito',sans-serif}
+.welcome-spark{position:absolute;color:#fff;font-size:clamp(18px,3vw,30px);text-shadow:0 0 8px #fff,0 0 18px #e7b75e,0 0 28px #c89ce8;animation:welcome-twinkle 2.2s ease-in-out infinite}
+.welcome-spark.one{left:10%;top:20%}.welcome-spark.two{right:11%;top:27%;animation-delay:.7s}.welcome-spark.three{left:15%;bottom:22%;animation-delay:1.2s}.welcome-spark.four{right:14%;bottom:18%;animation-delay:.4s}
+@keyframes welcome-twinkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){#welcome-gate{transition:none}.welcome-spark{animation:none}}
+</style>
+<div id="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+  <span class="welcome-spark one" aria-hidden="true">✦</span><span class="welcome-spark two" aria-hidden="true">✧</span><span class="welcome-spark three" aria-hidden="true">✦</span><span class="welcome-spark four" aria-hidden="true">✧</span>
+  <div class="welcome-card">
+    <div class="welcome-kicker">A little blessing · A big celebration</div>
+    <h1 class="welcome-title" id="welcome-heading">Khirsten Margaux</h1>
+    <div class="welcome-script">is inviting you into her special day</div>
+    <p class="welcome-copy">A magical little celebration of faith, love, and first birthdays is waiting for you.</p>
+    <button id="enter-invitation" type="button">✧ &nbsp; Tap to open invitation &nbsp; ✧</button>
+    <span class="welcome-hint">Your music and magical stars will begin as you enter</span>
+  </div>
+</div>
+
 <div class="opening-glimmer" aria-hidden="true"><div class="starfield"><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i><i class="magic-star" aria-hidden="true"></i></div><span class="glint"></span></div>
 <div class="star-shower" aria-hidden="true"><i class="shower-star" style="--left:7%;--tone:#f3c85f;--size:10px;--speed:7s;--wait:-0s;--drift:-45px;--trail:12px">✦</i><i class="shower-star" style="--left:44%;--tone:#f19ab8;--size:17px;--speed:8.25s;--wait:-1.4s;--drift:-28px;--trail:17px">✧</i><i class="shower-star" style="--left:81%;--tone:#b8a1ed;--size:11px;--speed:9.5s;--wait:-2.8s;--drift:-11px;--trail:22px">⋆</i><i class="shower-star" style="--left:18%;--tone:#8dcfc0;--size:18px;--speed:10.75s;--wait:-4.199999999999999s;--drift:6px;--trail:27px">✦</i><i class="shower-star" style="--left:55%;--tone:#9acbe8;--size:12px;--speed:12s;--wait:-5.6s;--drift:23px;--trail:32px">✧</i><i class="shower-star" style="--left:92%;--tone:#f3a17d;--size:19px;--speed:13.25s;--wait:-7s;--drift:40px;--trail:12px">⋆</i><i class="shower-star" style="--left:29%;--tone:#f3c85f;--size:13px;--speed:14.5s;--wait:-8.399999999999999s;--drift:-33px;--trail:17px">✦</i><i class="shower-star" style="--left:66%;--tone:#f19ab8;--size:20px;--speed:7s;--wait:-9.799999999999999s;--drift:-16px;--trail:22px">✧</i><i class="shower-star" style="--left:3%;--tone:#b8a1ed;--size:14px;--speed:8.25s;--wait:-11.2s;--drift:1px;--trail:27px">⋆</i><i class="shower-star" style="--left:40%;--tone:#8dcfc0;--size:21px;--speed:9.5s;--wait:-12.6s;--drift:18px;--trail:32px">✦</i><i class="shower-star" style="--left:77%;--tone:#9acbe8;--size:15px;--speed:10.75s;--wait:-14s;--drift:35px;--trail:12px">✧</i><i class="shower-star" style="--left:14%;--tone:#f3a17d;--size:22px;--speed:12s;--wait:-0s;--drift:-38px;--trail:17px">⋆</i><i class="shower-star" style="--left:51%;--tone:#f3c85f;--size:16px;--speed:13.25s;--wait:-1.4s;--drift:-21px;--trail:22px">✦</i><i class="shower-star" style="--left:88%;--tone:#f19ab8;--size:10px;--speed:14.5s;--wait:-2.8s;--drift:-4px;--trail:27px">✧</i><i class="shower-star" style="--left:25%;--tone:#b8a1ed;--size:17px;--speed:7s;--wait:-4.199999999999999s;--drift:13px;--trail:32px">⋆</i><i class="shower-star" style="--left:62%;--tone:#8dcfc0;--size:11px;--speed:8.25s;--wait:-5.6s;--drift:30px;--trail:12px">✦</i><i class="shower-star" style="--left:99%;--tone:#9acbe8;--size:18px;--speed:9.5s;--wait:-7s;--drift:-43px;--trail:17px">✧</i><i class="shower-star" style="--left:36%;--tone:#f3a17d;--size:12px;--speed:10.75s;--wait:-8.399999999999999s;--drift:-26px;--trail:22px">⋆</i><i class="shower-star" style="--left:73%;--tone:#f3c85f;--size:19px;--speed:12s;--wait:-9.799999999999999s;--drift:-9px;--trail:27px">✦</i><i class="shower-star" style="--left:10%;--tone:#f19ab8;--size:13px;--speed:13.25s;--wait:-11.2s;--drift:8px;--trail:32px">✧</i><i class="shower-star" style="--left:47%;--tone:#b8a1ed;--size:20px;--speed:14.5s;--wait:-12.6s;--drift:25px;--trail:12px">⋆</i><i class="shower-star" style="--left:84%;--tone:#8dcfc0;--size:14px;--speed:7s;--wait:-14s;--drift:42px;--trail:17px">✦</i><i class="shower-star" style="--left:21%;--tone:#9acbe8;--size:21px;--speed:8.25s;--wait:-0s;--drift:-31px;--trail:22px">✧</i><i class="shower-star" style="--left:58%;--tone:#f3a17d;--size:15px;--speed:9.5s;--wait:-1.4s;--drift:-14px;--trail:27px">⋆</i><i class="shower-star" style="--left:95%;--tone:#f3c85f;--size:22px;--speed:10.75s;--wait:-2.8s;--drift:3px;--trail:32px">✦</i><i class="shower-star" style="--left:32%;--tone:#f19ab8;--size:16px;--speed:12s;--wait:-4.199999999999999s;--drift:20px;--trail:12px">✧</i><i class="shower-star" style="--left:69%;--tone:#b8a1ed;--size:10px;--speed:13.25s;--wait:-5.6s;--drift:37px;--trail:17px">⋆</i><i class="shower-star" style="--left:6%;--tone:#8dcfc0;--size:17px;--speed:14.5s;--wait:-7s;--drift:-36px;--trail:22px">✦</i></div><main class="page"><div class="wrap">
 <p class="top-note">A little blessing · A big celebration</p>
@@ -393,51 +425,16 @@
     label(false);
   }
   button.addEventListener('click', () => playing ? stop() : startFromGesture());
-  // Attempt autoplay; browser sound policies may require a visitor tap first.
-  try {
-    audio = new AudioEngine();
-    master = audio.createGain();
-    master.gain.value = 0.0001;
-    const limiter = audio.createDynamicsCompressor();
-        limiter.threshold.value = -8;
-        limiter.knee.value = 12;
-        limiter.ratio.value = 8;
-        limiter.attack.value = 0.003;
-        limiter.release.value = 0.18;
-        master.connect(limiter);
-        limiter.connect(audio.destination);
-    const attempt = audio.resume();
-    if (attempt && typeof attempt.then === 'function') {
-      attempt.then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
-    } else if (audio.state === 'running') beginPlayback();
-  } catch (error) {}
-  // Schedule a second autoplay attempt 0.1 ms after initialization.
-  // Browsers may clamp this delay and may still require a user gesture for sound.
-  window.setTimeout(() => {
-    if (!playing && audio) {
-      audio.resume().then(() => {
-        if (audio.state === 'running') beginPlayback();
-      }).catch(() => {});
-    }
-  }, 0.1);
-  // Try immediately, then keep retrying until a real user gesture unlocks audio.
-  // Browsers do not permit websites to force audible autoplay on every first visit.
-  const unlockOnInteraction = () => {
-    if (!playing) startFromGesture();
-  };
-  document.addEventListener('pointerdown', unlockOnInteraction, {capture:true});
-  document.addEventListener('keydown', unlockOnInteraction, {capture:true});
-  document.addEventListener('touchstart', unlockOnInteraction, {capture:true, passive:true});
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !playing && audio && audio.state !== 'running') {
-      audio.resume().then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
-    }
-  });
-  window.addEventListener('focus', () => {
-    if (!playing && audio && audio.state !== 'running') {
-      audio.resume().then(() => { if (audio.state === 'running') beginPlayback(); }).catch(() => {});
-    }
-  });
+  // Audible autoplay is restricted by browsers. Start audio directly from the visitor's entry tap.
+  const welcomeGate = document.getElementById('welcome-gate');
+  const enterButton = document.getElementById('enter-invitation');
+  if (enterButton && welcomeGate) {
+    enterButton.addEventListener('click', () => {
+      startFromGesture(); // Call synchronously within the trusted tap to unlock audio.
+      welcomeGate.classList.add('is-opening');
+      window.setTimeout(() => welcomeGate.remove(), 900);
+    });
+  }
   label(false);
 })();
 </script>
