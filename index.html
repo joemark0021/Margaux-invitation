@@ -512,15 +512,14 @@
       enterButton.setAttribute('aria-label', 'Opening invitation');
       enterButton.classList.add('is-opening');
       window.setTimeout(() => {
-        // Keep the paper lift brief, then begin the star reveal without a long mobile pause.
         welcomeGate.remove();
         const sparkleReveal = document.querySelector('.opening-glimmer');
         if (sparkleReveal) sparkleReveal.classList.add('play-intro');
         window.setTimeout(() => {
           const page = document.querySelector('.page');
           if (page) page.classList.add('invitation-visible');
-        }, 1120);
-      }, 820);
+        }, 1050);
+      }, 650);
     });
   }
 })();
@@ -942,3 +941,90 @@ body{background-attachment:scroll !important}
   transition:opacity .62s ease,visibility .62s ease,transform .72s cubic-bezier(.2,.75,.2,1),filter .62s ease !important;
 }
 </style>
+
+
+<style id="final-opening-overrides">
+/* Final overrides intentionally placed last so no older styles can override them. */
+:root{--garden-unified-bg:linear-gradient(135deg,#fff9ef 0%,#fff0f2 42%,#f0edf8 74%,#edf4ee 100%)}
+html,body{min-height:100%;background:var(--garden-unified-bg)!important}
+body{
+ background:
+  radial-gradient(ellipse at 14% 12%,rgba(255,238,211,.55),transparent 42%),
+  radial-gradient(ellipse at 86% 18%,rgba(230,222,247,.48),transparent 44%),
+  radial-gradient(ellipse at 52% 94%,rgba(218,239,228,.48),transparent 48%),
+  var(--garden-unified-bg)!important;
+ background-attachment:scroll!important;
+}
+#welcome-gate,.opening-glimmer.play-intro{
+ background:
+  radial-gradient(ellipse at 14% 12%,rgba(255,238,211,.55),transparent 42%),
+  radial-gradient(ellipse at 86% 18%,rgba(230,222,247,.48),transparent 44%),
+  radial-gradient(ellipse at 52% 94%,rgba(218,239,228,.48),transparent 48%),
+  var(--garden-unified-bg)!important;
+}
+#welcome-gate{transition:opacity .55s ease,visibility .55s ease!important}
+.opening-glimmer.play-intro{
+ animation:final-scene-fade 1.8s ease-in-out forwards!important;
+}
+.opening-glimmer.play-intro:before{
+ opacity:.9!important;
+ background:
+ radial-gradient(circle at 9% 18%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 19% 72%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 31% 35%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 43% 82%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 58% 16%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 71% 62%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 86% 29%,#fff 0 1.5px,transparent 4px),
+ radial-gradient(circle at 94% 82%,#fff 0 1.5px,transparent 4px)!important;
+}
+.opening-glimmer.play-intro .magic-star{
+ --star-color:#fff!important;
+ background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.98) 55%,transparent 100%)!important;
+ animation:final-white-sprinkle .95s ease-out calc(var(--delay,0s)*.05) both!important;
+ filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #fff) drop-shadow(0 0 23px rgba(255,255,255,.85))!important;
+}
+@keyframes final-white-sprinkle{
+ 0%{opacity:0;transform:scale(.08)}
+ 28%{opacity:1;transform:scale(1.18)}
+ 58%{opacity:.8;transform:scale(.78)}
+ 100%{opacity:0;transform:scale(.16)}
+}
+.opening-glimmer .glint{
+ z-index:9!important;
+ background:radial-gradient(ellipse at center,#fff 0%,#fff 26%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.3) 70%,transparent 88%)!important;
+ filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 26px #fff) drop-shadow(0 0 48px rgba(255,255,255,.82))!important;
+ animation:final-center-star 1.48s cubic-bezier(.16,.72,.18,1) .16s both!important;
+}
+@keyframes final-center-star{
+ 0%{opacity:0;transform:scale(.05);filter:blur(2px)}
+ 22%{opacity:1;transform:scale(.72);filter:blur(.5px)}
+ 58%{opacity:1;transform:scale(2.2);filter:blur(.3px)}
+ 82%{opacity:1;transform:scale(3.35);filter:blur(.7px)}
+ 100%{opacity:0;transform:scale(4.05);filter:blur(3px)}
+}
+.opening-glimmer:after{
+ background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.72) 28%,rgba(255,255,255,.28) 54%,transparent 78%)!important;
+ animation:final-white-halo 1.28s ease-out .24s both!important;
+}
+@keyframes final-white-halo{
+ 0%{opacity:0;transform:scale(.02);filter:blur(18px)}
+ 48%{opacity:.78;transform:scale(.9);filter:blur(14px)}
+ 100%{opacity:0;transform:scale(1.48);filter:blur(30px)}
+}
+@keyframes final-scene-fade{
+ 0%,62%{opacity:1;visibility:visible}
+ 100%{opacity:0;visibility:hidden}
+}
+.page{transition:opacity .4s ease,visibility .4s ease,transform .48s cubic-bezier(.2,.75,.2,1),filter .4s ease!important}
+@media(max-width:700px){
+ #welcome-gate{transition-duration:.42s!important}
+ .page{transition-duration:.32s,.32s,.4s,.32s!important}
+ .opening-glimmer.play-intro{animation-duration:1.65s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #welcome-gate,.page{transition-duration:.15s!important}
+ .opening-glimmer.play-intro{animation-duration:.5s!important}
+}
+</style>
+
