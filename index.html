@@ -351,7 +351,7 @@
     if (playing || !audio || audio.state !== 'running') return;
     playing = true; starting = false;
     master.gain.cancelScheduledValues(audio.currentTime);
-    master.gain.setTargetAtTime(0.48, audio.currentTime, 0.25);
+    master.gain.setTargetAtTime(0.72, audio.currentTime, 0.25);
     label(true);
     playPhrase();
     timer = window.setInterval(playPhrase, 4300);
