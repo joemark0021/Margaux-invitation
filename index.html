@@ -2338,3 +2338,45 @@ body{
   .opening-glimmer .reference-star{background:radial-gradient(circle at 50% 46%,#fff 0 14%,color-mix(in srgb,var(--star-color) 90%,white) 32%,var(--star-color) 59%,transparent 100%)!important}
 }
 </style>
+
+
+<style id="radial-firework-particle-spread">
+/* Launch every particle outward from its own burst center instead of dropping vertically. */
+.opening-glimmer.play-intro .reference-star{
+  animation:radial-firework-spread var(--duration)
+    calc(var(--delay,0s) + var(--flash-delay,0s)) infinite cubic-bezier(.12,.72,.22,1)!important;
+}
+@keyframes radial-firework-spread{
+  0%{
+    transform:rotate(var(--angle)) translateX(0) scale(.08);
+    opacity:0;
+  }
+  12%{
+    transform:rotate(var(--angle)) translateX(5px) scale(.42);
+    opacity:1;
+  }
+  32%{
+    transform:rotate(var(--angle)) translateX(calc(var(--dist) * .58)) scale(.9);
+    opacity:1;
+  }
+  58%{
+    transform:rotate(var(--angle)) translateX(var(--dist)) scale(.72);
+    opacity:.92;
+  }
+  78%{
+    transform:rotate(var(--angle)) translateX(var(--dist)) scale(.48);
+    opacity:.5;
+  }
+  100%{
+    transform:rotate(var(--angle)) translateX(var(--dist)) scale(.22);
+    opacity:0;
+  }
+}
+@media(max-width:700px){
+  /* Keep the same radial burst on phones; the existing eight-particle cap remains. */
+  .opening-glimmer.play-intro .reference-star{
+    animation:radial-firework-spread var(--duration)
+      calc(var(--delay,0s) + var(--flash-delay,0s)) infinite cubic-bezier(.12,.72,.22,1)!important;
+  }
+}
+</style>
