@@ -2298,3 +2298,43 @@ body{
   .opening-glimmer.play-intro .reference-firework:before{animation:none!important;opacity:.35;transform:translate(-50%,-50%) scale(.9)}
 }
 </style>
+
+
+<style id="high-contrast-firework-colors">
+/* Saturated jewel-tone palettes chosen to remain visible against the soft invitation background. */
+.opening-glimmer .reference-firework.f1{--c1:#FF00B8!important;--c2:#00E5FF!important;--c3:#FFF200!important}
+.opening-glimmer .reference-firework.f2{--c1:#FF3B00!important;--c2:#FFE600!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f3{--c1:#7A00FF!important;--c2:#00F0FF!important;--c3:#FF4FD8!important}
+.opening-glimmer .reference-firework.f4{--c1:#00C853!important;--c2:#D6FF00!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f5{--c1:#FF1744!important;--c2:#FF9100!important;--c3:#FFF176!important}
+.opening-glimmer .reference-firework.f6{--c1:#005DFF!important;--c2:#00E5FF!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f7{--c1:#FF00A8!important;--c2:#8CFF00!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f8{--c1:#FF6D00!important;--c2:#00D9FF!important;--c3:#FFF000!important}
+.opening-glimmer .reference-firework.f9{--c1:#6A00FF!important;--c2:#FF2BD6!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f10{--c1:#00B8D9!important;--c2:#FFEA00!important;--c3:#FFFFFF!important}
+.opening-glimmer .reference-firework.f11{--c1:#F50057!important;--c2:#00E676!important;--c3:#FFF59D!important}
+.opening-glimmer .reference-firework.f12{--c1:#304FFE!important;--c2:#FF4081!important;--c3:#FFFFFF!important}
+
+/* Stronger saturated cores and crisp white flashes make each burst read clearly. */
+.opening-glimmer .reference-star{
+  background:radial-gradient(circle at 50% 46%,
+    #FFFFFF 0 13%,
+    color-mix(in srgb,var(--star-color) 92%,white) 30%,
+    var(--star-color) 57%,
+    color-mix(in srgb,var(--star-color) 62%,transparent) 76%,
+    transparent 100%)!important;
+}
+/* Give the radial rays the same high-contrast palette as their firework. */
+.opening-glimmer .reference-firework:before{
+  background:repeating-conic-gradient(
+    from 2deg,
+    transparent 0deg 7deg,
+    rgba(255,255,255,.98) 7.15deg 7.65deg,
+    color-mix(in srgb,var(--c1) 88%,white) 7.8deg 8.45deg,
+    transparent 8.6deg 15deg
+  )!important;
+}
+@media(max-width:700px){
+  .opening-glimmer .reference-star{background:radial-gradient(circle at 50% 46%,#fff 0 14%,color-mix(in srgb,var(--star-color) 90%,white) 32%,var(--star-color) 59%,transparent 100%)!important}
+}
+</style>
