@@ -2161,3 +2161,38 @@ body{
  }
 }
 </style>
+
+<style id="final-smooth-soft-fireworks">
+/* Replace stacked particle effects with one low-cost animation per sparkle. */
+.opening-glimmer .reference-star{
+  background:radial-gradient(circle at 50% 46%,
+    rgba(255,255,255,.98) 0 12%,
+    color-mix(in srgb,var(--star-color) 88%,white) 32%,
+    var(--star-color) 54%,
+    color-mix(in srgb,var(--star-color) 48%,transparent) 72%,
+    transparent 100%)!important;
+  filter:blur(.55px)!important;
+  will-change:transform,opacity;
+}
+.opening-glimmer.play-intro .reference-star{
+  animation:smooth-soft-sparkle var(--duration)
+    calc(var(--delay,0s) + var(--flash-delay,0s)) infinite ease-out!important;
+}
+@keyframes smooth-soft-sparkle{
+  0%{transform:translateY(145px) rotate(var(--angle)) translateX(0) scale(.08);opacity:0}
+  16%{transform:translateY(0) rotate(var(--angle)) translateX(0) scale(.42);opacity:.82}
+  29%{transform:translateY(0) rotate(var(--angle)) translateX(0) scale(.78);opacity:1}
+  42%{opacity:.48;transform:translateY(4px) rotate(var(--angle)) translateX(0) scale(.66)}
+  55%{opacity:1;transform:translateY(10px) rotate(var(--angle)) translateX(0) scale(.92)}
+  72%{opacity:.72}
+  100%{transform:translateY(38px) rotate(var(--angle)) translateX(var(--dist)) scale(1.05);opacity:0}
+}
+@media(max-width:700px){
+  /* Keep all twelve bursts visible, but limit each to eight active sparkles. */
+  .opening-glimmer.play-intro .reference-firework .reference-star:nth-child(n+9){
+    display:none!important;
+  }
+  .opening-glimmer .reference-star{filter:blur(.45px)!important}
+  .opening-glimmer.play-intro .magic-star:nth-child(n+25){display:none!important}
+}
+</style>
