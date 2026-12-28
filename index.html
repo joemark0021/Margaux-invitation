@@ -1274,6 +1274,73 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 }
 </style>
 
+
+<style id="reference-style-fireworks-only">
+/* Apply the supplied CSS reference to the fireworks themselves only.
+   The existing magical-page background and transition timing stay untouched. */
+.opening-glimmer .firework-burst{
+  position:absolute!important;
+  left:var(--fx)!important;top:var(--fy)!important;
+  width:var(--fw,clamp(105px,19vw,190px))!important;
+  height:var(--fw,clamp(105px,19vw,190px))!important;
+  border-radius:50%!important;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.04);
+  background:
+    radial-gradient(circle at 50% 50%,#fff 0 1.5%,rgba(255,255,255,.92) 2.2%,transparent 5%),
+    repeating-conic-gradient(from 0deg,
+      transparent 0deg 3.8deg,
+      var(--firework) 4deg 4.8deg,
+      rgba(255,255,255,.96) 5deg 5.35deg,
+      transparent 5.7deg 10deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 5%,#000 10% 77%,transparent 89%);
+  mask:radial-gradient(circle,transparent 0 5%,#000 10% 77%,transparent 89%);
+  filter:drop-shadow(0 0 4px var(--firework))
+    drop-shadow(0 0 10px var(--firework))
+    drop-shadow(0 0 20px rgba(255,255,255,.28))!important;
+  will-change:transform,opacity;
+}
+.opening-glimmer .firework-burst:before{
+  content:""!important;position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle,#fff 0 1.2px,transparent 2px) 50% 0/8px 8px,
+    radial-gradient(circle,var(--firework) 0 1.5px,transparent 2.4px) 0 50%/10px 10px;
+  opacity:.92;
+}
+.opening-glimmer .firework-burst:after{
+  content:""!important;position:absolute;inset:8%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 2px);
+  background-size:13px 13px;
+  opacity:.55;filter:drop-shadow(0 0 3px var(--firework));
+}
+.opening-glimmer.play-intro .firework-burst{
+  animation:reference-natural-firework 2.65s cubic-bezier(.12,.62,.2,1) var(--firework-delay) both!important;
+}
+@keyframes reference-natural-firework{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.035) rotate(-8deg)}
+  10%{opacity:1;transform:translate(-50%,-50%) scale(.22) rotate(0)}
+  38%{opacity:.98;transform:translate(-50%,-50%) scale(.82) rotate(7deg)}
+  62%{opacity:.86;transform:translate(-50%,-50%) scale(1.02) rotate(13deg)}
+  82%{opacity:.48;transform:translate(-50%,-50%) scale(1.16) rotate(19deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.3) rotate(25deg)}
+}
+/* A few varied burst sizes and staggered positions; preserve existing timing delays. */
+.opening-glimmer .burst-one{--fw:clamp(105px,19vw,190px)!important}
+.opening-glimmer .burst-two{--fw:clamp(118px,22vw,210px)!important}
+.opening-glimmer .burst-three{--fw:clamp(125px,24vw,230px)!important}
+.opening-glimmer .burst-four{--fw:clamp(94px,17vw,165px)!important}
+.opening-glimmer .burst-five{--fw:clamp(104px,19vw,180px)!important}
+.opening-glimmer .burst-six{--fw:clamp(76px,13vw,128px)!important}
+.opening-glimmer .burst-seven{--fw:clamp(70px,12vw,118px)!important}
+.opening-glimmer .burst-eight{--fw:clamp(76px,13vw,128px)!important}
+@media(max-width:700px){
+ .opening-glimmer .firework-burst{filter:drop-shadow(0 0 3px var(--firework)) drop-shadow(0 0 7px var(--firework))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .opening-glimmer.play-intro .firework-burst{animation-duration:1.1s!important}
+}
+</style>
+
 </body></html>
 <style>
 /* Faster, softer 1.5-second magical reveal. */
