@@ -2127,3 +2127,37 @@ body{
    drop-shadow(0 0 65px rgba(255,231,177,.62))!important;
 }
 </style>
+
+<style id="soft-edge-brighter-sparkle-fix">
+/* Softer diamond tips with a more noticeable, gentle light pulse. */
+.opening-glimmer .reference-star{
+  background:radial-gradient(ellipse at 50% 48%,
+    rgba(255,255,255,.98) 0%,
+    var(--star-color) 34%,
+    color-mix(in srgb,var(--star-color) 72%,white) 58%,
+    color-mix(in srgb,var(--star-color) 38%,transparent) 76%,
+    transparent 100%)!important;
+  filter:blur(.42px)
+    drop-shadow(0 0 5px rgba(255,255,255,.9))
+    drop-shadow(0 0 11px var(--star-color))
+    drop-shadow(0 0 18px var(--c2))!important;
+}
+.opening-glimmer.play-intro .reference-star{
+  animation:soft-edge-star-pulse var(--duration)
+    calc(var(--delay,0s) + var(--flash-delay,0s)) infinite ease-out!important;
+}
+@keyframes soft-edge-star-pulse{
+  0%{transform:translateY(145px) rotate(var(--angle)) translateX(0) scale(.08);opacity:0;filter:blur(.55px) brightness(.85) drop-shadow(0 0 3px var(--star-color))}
+  17%{transform:translateY(0) rotate(var(--angle)) translateX(0) scale(.42);opacity:.88;filter:blur(.42px) brightness(1.25) drop-shadow(0 0 7px var(--star-color))}
+  30%{transform:translateY(0) rotate(var(--angle)) translateX(0) scale(.76);opacity:1;filter:blur(.32px) brightness(2.35) drop-shadow(0 0 12px #fff) drop-shadow(0 0 22px var(--star-color))}
+  43%{opacity:.72;filter:blur(.48px) brightness(1.12) drop-shadow(0 0 6px var(--star-color))}
+  57%{opacity:1;filter:blur(.3px) brightness(2.05) drop-shadow(0 0 11px #fff) drop-shadow(0 0 19px var(--c2))}
+  72%{opacity:.82;filter:blur(.42px) brightness(1.22) drop-shadow(0 0 8px var(--star-color))}
+  100%{transform:translateY(38px) rotate(var(--angle)) translateX(var(--dist)) scale(1.05);opacity:0;filter:blur(.65px) brightness(1)}
+}
+@media(max-width:700px){
+ .opening-glimmer .reference-star{
+  filter:blur(.35px) drop-shadow(0 0 4px var(--star-color)) drop-shadow(0 0 8px rgba(255,255,255,.55))!important;
+ }
+}
+</style>
